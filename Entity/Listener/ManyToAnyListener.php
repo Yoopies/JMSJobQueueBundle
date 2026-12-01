@@ -27,7 +27,6 @@ class ManyToAnyListener
     {
         $this->registry = $registry;
         $this->ref = new \ReflectionProperty(Job::class, 'relatedEntities');
-        $this->ref->setAccessible(true);
     }
 
     public function postLoad(LifecycleEventArgs $event)

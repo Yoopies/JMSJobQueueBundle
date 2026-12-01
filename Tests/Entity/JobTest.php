@@ -28,7 +28,7 @@ class JobTest extends TestCase
         $job = new Job('a:b', array('a', 'b', 'c'));
 
         $this->assertEquals('a:b', $job->getCommand());
-        $this->assertEquals(array('a', 'b', 'c'), $job->getArgs());
+        $this->assertSame('["a","b","c"]', $job->getArgs());
         $this->assertNotNull($job->getCreatedAt());
         $this->assertEquals('pending', $job->getState());
         $this->assertNull($job->getStartedAt());
@@ -248,7 +248,6 @@ class JobTest extends TestCase
     private function setField($obj, $field, $value)
     {
         $ref = new \ReflectionProperty($obj, $field);
-        $ref->setAccessible(true);
         $ref->setValue($obj, $value);
     }
 }
