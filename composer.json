@@ -17,6 +17,7 @@
         "symfony/console": "^6.4 || ^7.0",
         "symfony/error-handler": "^6.4 || ^7.0",
         "symfony/process": "^6.4 || ^7.0",
+        "symfony/yaml": "^6.4 || ^7.0",
         "doctrine/common": "^3.0",
         "doctrine/dbal": "^3.6 || ^4.0"
     },
@@ -31,8 +32,7 @@
         "symfony/form": "^6.4 || ^7.0",
         "symfony/intl": "^6.4 || ^7.0",
         "symfony/twig-bundle": "^6.4 || ^7.0",
-        "symfony/validator": "^6.4 || ^7.0",
-        "symfony/yaml": "^6.4 || ^7.0"
+        "symfony/validator": "^6.4 || ^7.0"
     },
     "suggest": {
         "symfony/twig-bundle": "Required when using the webinterface."
