@@ -1,0 +1,36 @@
+services:
+    jms_job_queue.command.clean_up:
+        class: JMS\JobQueueBundle\Command\CleanUpCommand
+        arguments:
+            - '@doctrine'
+            - '@jms_job_queue.job_manager'
+        tags:
+            - { name: console.command }
+
+    jms_job_queue.command.mark_job_incomplete:
+        class: JMS\JobQueueBundle\Command\MarkJobIncompleteCommand
+        arguments:
+            - '@doctrine'
+            - '@jms_job_queue.job_manager'
+        tags:
+            - { name: console.command }
+
+    jms_job_queue.command.run:
+        class: JMS\JobQueueBundle\Command\RunCommand
+        arguments:
+            0: '@doctrine'
+            1: '@jms_job_queue.job_manager'
+            2: '@event_dispatcher'
+            $queueOptionsDefault: '%jms_job_queue.queue_options_defaults%'
+            $queueOptions: '%jms_job_queue.queue_options%'
+        tags:
+            - { name: console.command }
+
+    jms_job_queue.command.schedule:
+        class: JMS\JobQueueBundle\Command\ScheduleCommand
+        arguments:
+            - '@doctrine'
+            - !tagged_iterator jms_job_queue.scheduler
+            - !tagged_iterator jms_job_queue.cron_command
+        tags:
+            - { name: console.command }
