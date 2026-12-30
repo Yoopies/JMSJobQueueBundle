@@ -21,7 +21,7 @@ trait ScheduleInSecondInterval
         }
 
         $job = new Job($this->getName());
-        $job->setMaxRuntime((integer)min(300, $this->getScheduleInterval()));
+        $job->setMaxRuntime((int) min(300, $this->getScheduleInterval()));
 
         return $job;
     }

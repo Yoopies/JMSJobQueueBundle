@@ -40,13 +40,13 @@ class ScheduleCommand extends Command
     {
         $maxRuntime = $input->getOption('max-runtime');
         if ($maxRuntime > 300) {
-            $maxRuntime += random_int(0, (integer)($input->getOption('max-runtime') * 0.05));
+            $maxRuntime += random_int(0, (int) ($input->getOption('max-runtime') * 0.05));
         }
         if ($maxRuntime <= 0) {
             throw new \RuntimeException('Max. runtime must be greater than zero.');
         }
 
-        $minJobInterval = (integer)$input->getOption('min-job-interval');
+        $minJobInterval = (int) $input->getOption('min-job-interval');
         if ($minJobInterval <= 0) {
             throw new \RuntimeException('Min. job interval must be greater than zero.');
         }
